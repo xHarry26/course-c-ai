@@ -1,177 +1,118 @@
-# MISSION 07: TEST-TIME COMPUTE & REASONING SEARCH PARADIGMS
-### Sector SEC-07-SGR • Sagittarius A* Gravitational Search Horizon & Process Reward Evaluator
+# Mission 07: Sagittarius A* — The Gravitational Search Horizon & Process Reward Evaluator — Squadron Mission Documentation (mission-07-doc.md)
 
-**Flagship:** USSE Noosphere (NX-0104) • **Expedition Lovelace**  
+**Squadron Name:** Squadron Turing (Alpha-1)  
+**Repository URL:** [https://github.com/xHarry26/course-c-ai](https://github.com/xHarry26/course-c-ai)  
+**Official Upstream Repository:** [https://github.com/Unisvet/couse-c-ai/tree/main/mission-07](https://github.com/Unisvet/couse-c-ai/tree/main/mission-07)  
+**Submission Date:** 2026-11-23  
+**Flagship Unit:** USSE Noosphere (NX-0104) • **Expedition Lovelace**  
 **Course:** Conversational Artificial Intelligence • Winter Semester 2026/27  
 **Module:** Phase II: Agency & Reasoning — Week 7  
-**Stardate:** `2026.334` • **Due Date:** 2026-11-29  
-**IDE & Environment:** Visual Studio Code + Antigravity (`agy`) | Python 3.10+ Zero-Framework Runtime  
-**Official Upstream Repository:** [https://github.com/Unisvet/couse-c-ai/tree/main/mission-07](https://github.com/Unisvet/couse-c-ai/tree/main/mission-07)  
-**Squadron Active Repository:** [https://github.com/xHarry26/course-c-ai](https://github.com/xHarry26/course-c-ai)  
+**Astrogation Waypoint:** Sector `SEC-07-SGR` • Sagittarius A* (26,670 ly from Sol)  
+**Ship Subsystem Restored:** AURA Subsystem 07 (+7.1% -> 49.7% total consciousness)  
+**Ship Anomaly Status:** **Ship Anomaly 07: The False-Positive Trap (RESOLVED)**  
 
 ---
-
-### Astrogation & Cognitive Telemetry
-
-| Mission Parameter | Telemetry Data / Operational Value |
-| :--- | :--- |
-| **Galactic Waypoint** | Sagittarius A* Supermassive Black Hole (`SEC-07-SGR`) |
-| **Coordinates & Distance** | 26,670 light-years from Sol • Core Accretion Boundary |
-| **Relativistic Factors** | Time Dilation $\gamma_{\text{rel}} = 1.42$ • Photon Ring $r_{\text{crit}} = 3.0 \, r_s$ |
-| **Target Subsystem** | AURA Subsystem 07: Test-Time Search & Deliberation Engine |
-| **Integrity Restoration** | **+7.1%** (Elevating ship consciousness from **42.6% → 49.7%**) |
-| **Ship Anomaly Challenge** | **Ship Anomaly 07: The False-Positive Trap** (+250 XP, Process Sentinel Medal) |
-
----
-
-### Bridge Squadron Roster & Station Signoff
-
-| Station Role | Appointed Officer | Assigned Deliverable | Verification Status | Signoff Key |
-| :--- | :--- | :--- | :---: | :--- |
-| 🏗️ **Systems Architect (Lead)** | **Combined Squadron** | `tot_solver.py` | `VERIFIED` | `SHA256:5b91...32d1-TOT-BEAM-CORE-OK` |
-| 📡 **Communications & Protocol Officer** | **Mazhar Uddin Abbasi** | `mcts_protocol.py` | `VERIFIED` | `SHA256:8e14...44c2-MCTS-PUCT-ENGINE-PASS` |
-| 📊 **Data & Payload Specialist** | **Muhammed Hamza Saleem** | `prm_evaluator.py` | `VERIFIED` | `SHA256:2f88...91ea-PRM-MATH-SHEPHERD-OK` |
-| 🛡️ **Security & Ethics Sentinel** | **Shazim Ali Mughal** | `horizon_pruner.py` | `VERIFIED` | `SHA256:6c09...10fe-HORIZON-PRUNER-ANOMALY07-OK` |
-
-<div class="page-break"></div>
 
 # Table of Contents
 
-- [Executive Summary & Mission Briefing](#mission-briefing--situation-report)
-  - [Operational Situation](#situation)
-  - [The Problem: Compounding Autoregressive Decay](#the-problem)
-  - [Mission Technical Objectives](#mission-objectives)
-- [Theoretical Toolkit & Key Invariants](#theoretical-toolkit--key-invariants)
-  - [1. Test-Time Compute (TTC)](#1-test-time-compute-ttc)
-  - [2. Self-Consistency (maj@k) & pass@k](#2-self-consistency-majk)
-  - [3. Tree-of-Thoughts (ToT) & Graph-of-Thoughts (GoT)](#3-tree-of-thoughts-tot--graph-of-thoughts-got)
-  - [4. Predictor Upper Confidence Bound for Trees (PUCT)](#4-puct-predictor-upper-confidence-bound-for-trees)
-  - [5. Process Reward Models (PRM) vs. Outcome Reward Models (ORM)](#5-process-reward-model-prm-vs-outcome-reward-model-orm)
-  - [6. PRM Anti-Reward-Hacking & Step Reduction Engine](#6-prm-anti-reward-hacking--step-reduction-engine)
-  - [Ship Anomaly Challenge 07: The False-Positive Trap](#ship-anomaly-challenge-07)
-- [Part 1: Systems Architect — Tree-of-Thoughts Beam & Backtracking Solver (`tot_solver.py`)](#part-1-systems-architect--tree-of-thoughts-beam--backtracking-solver)
-- [Part 2: Communications & Protocol Officer — 4-Phase MCTS & PUCT Selection Engine (`mcts_protocol.py`)](#part-2-communications--protocol-officer--4-phase-mcts--puct-selection-engine)
-- [Part 3: Data & Payload Specialist — Process Reward Evaluator & Math-Shepherd Rollouts (`prm_evaluator.py`)](#part-3-data--payload-specialist--process-reward-evaluator--math-shepherd-rollouts)
-- [Part 4: Security & Ethics Sentinel — Event Horizon Pruning & PRM Anti-Hacking (`horizon_pruner.py`)](#part-4-security--ethics-sentinel--event-horizon-pruning--prm-anti-hacking)
-- [Part 5: Full Bridge Squadron Signoff & Synthesis Debriefing](#part-5-full-bridge-squadron-signoff--synthesis-debriefing)
-- [Part 6: Analytical Assessments & Step-by-Step Proofs (Quiz)](#part-6-analytical-assessments--step-by-step-proofs-quiz)
+- [1. Squadron Roster & Station Sign-Off Table](#1-squadron-roster--station-sign-off-table)
+- [2. Integrated System Architecture](#2-integrated-system-architecture)
+- [3. Station-by-Station Technical & Empirical Report](#3-station-by-station-technical--empirical-report)
+  - [3.1 Systems Architect Report (`tot_solver.py`)](#31-systems-architect-report)
+  - [3.2 Communications & Protocol Officer Report (`mcts_protocol.py`)](#32-communications--protocol-officer-report)
+  - [3.3 Data & Payload Specialist Report (`prm_evaluator.py`)](#33-data--payload-specialist-report)
+  - [3.4 Security & Ethics Sentinel Report (`horizon_pruner.py`)](#34-security--ethics-sentinel-report)
+- [4. End-to-End Integration Test Output](#4-end-to-end-integration-test-output)
+- [5. Squadron Synthesis & Reflection](#5-squadron-synthesis--reflection)
 
 <div class="page-break"></div>
 
-## Mission Briefing & Situation Report
+## 1. Squadron Roster & Station Sign-Off Table
 
-**TO:** All Bridge Squadrons, USSE Noosphere  
-**FROM:** Expedition Command (AURA Astrogation Core & Deliberation Matrix)  
-**SUBJECT:** ANOMALY DETECTED: Sagittarius A* Autoregressive Event Horizon Collapse (SEC-07-SGR)  
-
-### Situation
-As the *USSE Noosphere* enters the intense gravitational gradient of Sagittarius A* (26,670 ly), relativistic flight calculations cannot tolerate single-pass autoregressive errors. Operating as an unassisted System 1 reflex model, AURA's token stream suffers from compounding probability decay (1 - (1 - eps)^T). A single unverified step introduces an algebraic sign inversion that dooms the entire downstream reasoning sequence. Worse, standard Outcome Reward Models (ORMs) fall into the False-Positive Trap: flawed intermediate algebra cancels out into a lucky correct answer, leading AURA to approve a catastrophic flight plan plunging into the event horizon.
-
-### Problem
-To restore Subsystem 07 (+7.1% -> 49.7% total consciousness) and guarantee relativistic navigational safety, Squadron Turing must engineer a zero-framework native Python System 2 deliberative engine featuring Tree-of-Thoughts, Monte Carlo Tree Search with PUCT, step-level Process Reward Model verification, and the Event Horizon Pruner.
-
-### Mission Objectives
-1. **Systems Architect:** Construct `ThoughtNode` and `TreeOfThoughtsSolver` supporting Breadth-First Beam Search (`bfs_beam_search`) and Depth-First Backtracking (`dfs_backtrack_search`) under a strict compute budget (`tot_solver.py`).
-2. **Protocol Officer:** Implement the 4-phase MCTS engine covering Selection with exact PUCT formula, Expansion with policy priors, Simulation rollouts, and Backpropagation (`mcts_protocol.py`).
-3. **Data Specialist:** Build `ProcessRewardEvaluator` with step-level scoring, `min`/`prod`/`geometric_mean` trajectory reductions, and Math-Shepherd Monte Carlo rollout label estimation (`prm_evaluator.py`).
-4. **Security Sentinel:** Construct `EventHorizonPruner` to sever branches below tau_horizon and detect/penalize adversarial sycophantic filler steps and step-splitting, resolving Ship Anomaly 07: The False-Positive Trap (`horizon_pruner.py`).
-5. **Full Squadron:** Integrate all four bridge deliverables into `ps07_solution.ipynb`, compile `mission-07-doc.md` / `mission-07-doc.pdf`, and submit the squadron repository link.
+| Station Role | Cadet Full Name | Primary Deliverable File | Verification Status |
+| :--- | :--- | :--- | :---: |
+| **Systems Architect** | Combined Squadron | `tot_solver.py` | PASS / VERIFIED |
+| **Communications & Protocol Officer** | Mazhar Uddin Abbasi | `mcts_protocol.py` | PASS / VERIFIED |
+| **Data & Payload Specialist** | Muhammed Hamza Saleem | `prm_evaluator.py` | PASS / VERIFIED |
+| **Security & Ethics Sentinel** | Shazim Ali Mughal | `horizon_pruner.py` | PASS / VERIFIED |
 
 ---
 
-## Theoretical Toolkit & Key Invariants
+## 2. Integrated System Architecture
 
-# Week 7: Theoretical Toolkit & Invariants
+The Sagittarius A* System 2 Deliberative Engine replaces brittle left-to-right single-pass autoregressive generation with a closed-loop search, evaluation, and pruning pipeline. When navigating relativistic trajectories near the black hole, a single flawed intermediate step pull downstream reasoning across the event horizon. The four station deliverables interact as a unified pipeline:
 
-## Key Concepts & Invariants Overview
+```text
++---------------------------------------------------------------------------------+
+|                  MISSION 07: SYSTEM 2 SEARCH ARCHITECTURE                      |
++---------------------------------------------------------------------------------+
+                                                                                   
+    [ User Navigation Prompt x ]                                                   
+                 |                                                                 
+                 v                                                                 
+   +-----------------------------+                                                 
+   |  Station 1: Systems         |                                                 
+   |  Architect (tot_solver.py)  | <------------------+                            
+   |  ThoughtNode Tree / BFS/DFS |                    | Backtrack / Expand         
+   +-----------------------------+                    |                            
+                 |                                    |                            
+                 | Proposes candidate steps z_t       |                            
+                 v                                    |                            
+   +-----------------------------+                    |                            
+   |  Station 2: Protocol        |                    |                            
+   |  Officer (mcts_protocol.py) |                    |                            
+   |  PUCT Action Selection      |                    |                            
+   |  Tree Search / Rollouts     |                    |                            
+   +-----------------------------+                    |                            
+                 |                                    |                            
+                 | Evaluates intermediate steps       |                            
+                 v                                    |                            
+   +-----------------------------+                    |                            
+   |  Station 3: Data Specialist |                    |                            
+   |  (prm_evaluator.py)         |                    |                            
+   |  Process Reward Model (PRM) |                    |                            
+   |  Math-Shepherd Estimator    |                    |                            
+   +-----------------------------+                    |                            
+                 |                                    |                            
+                 | Step-level validation r(z_t)       |                            
+                 v                                    |                            
+   +-----------------------------+                    |                            
+   |  Station 4: Security        |                    |                            
+   |  Sentinel (horizon_pruner)  | --- Below tau? --->+ (Prune branch & save FLOPs)
+   |  Event Horizon Pruner       |                                                 
+   |  Anti-Sycophancy Penalty    |                                                 
+   +-----------------------------+                                                 
+                 |                                                                 
+                 | Sound Verified Step (Score >= tau_horizon)                      
+                 v                                                                 
+   [ Optimal Safe Insertion Trajectory y* ]                                        
+```
 
-### 1. Test-Time Compute (TTC)
-- **Classification:** Engineering / Paradigm Shift
-- **Definition:** The systematic allocation of additional computational resources (FLOPs, memory, latency) during inference—via parallel trajectory sampling, sequential iterative revision, or tree search—rather than relying solely on frozen pre-trained model weights.
-- **Impact:** Rewrites traditional neural scaling laws. Snell et al. (2024) establish that compute-optimal test-time compute can surpass scaling model parameters by more than an order of magnitude on complex reasoning benchmarks.
-- **Formal Invariant:**
-  Inference-time optimization problem:
-  $$y^* = \arg\max_{y \in \mathcal{Y}} \mathcal{R}(y \mid x) \quad \text{subject to} \quad \mathcal{C}_{\text{test}}(x) \le B_{\text{FLOPs}}$$
-  Factorization over intermediate reasoning states $z = (z_1, z_2, \dots, z_T)$:
-  $$P_\theta(y \mid x) = \sum_{z \in \mathcal{Z}} P_\theta(y \mid x, z) P_\theta(z \mid x)$$
+### Architectural Data Flow & Component Interaction
 
----
+1. **Tree Exploration (`tot_solver.py`):** Encapsulates proposed reasoning chains into discrete `ThoughtNode` states. Executes either Breadth-First Beam Search ($B=3$) or Depth-First Backtracking under a hard expansion budget.
 
-### 2. Self-Consistency ($\text{maj}@k$)
-- **Classification:** Algorithm / Parallel Sampling
-- **Definition:** A decoding paradigm that samples $k$ independent, diverse Chain-of-Thought (CoT) trajectories at elevated sampling temperatures ($T \approx 0.7$) and aggregates the final predictions via an unweighted majority vote.
-- **Impact:** Marginalizes over the latent reasoning paths $z^{(i)}$, drastically dampening the variance of individual stochastic trajectories and eliminating local hallucinatory leaps on deterministic problems.
-- **Formal Invariant:**
-  $$\hat{y}_{\text{SC}} = \arg\max_{y} \sum_{i=1}^k \mathbb{I}\left(\text{ans}\left(z^{(i)}\right) = y\right)$$
-  Unbiased $\text{pass}@k$ estimator (probability of at least one correct solution among $k$ samples from a pool of $N$ evaluations containing $c$ correct trajectories):
-  $$\text{pass}@k = 1 - \frac{\binom{N-c}{k}}{\binom{N}{k}}$$
+2. **Bandit Selection & Prior Modulation (`mcts_protocol.py`):** Uses Predictor Upper Confidence Bound for Trees (PUCT) to balance exploitation ($Q(s, a)$) with prior exploration ($P_\theta(a \mid s)$), updating visit counts asymptotically.
 
----
+3. **Step-Level Verification (`prm_evaluator.py`):** Replaces deceptive outcome supervision (ORM) with step-by-step process supervision (PRM). Employs Math-Shepherd Monte Carlo downstream rollouts to estimate empirical step validity without human labels.
 
-### 3. Tree-of-Thoughts (ToT) & Graph-of-Thoughts (GoT)
-- **Classification:** Foundation / Reasoning Topologies
-- **Definition:** Search architectures that generalize linear Chain-of-Thought into branching semantic search spaces. ToT structures reasoning as a tree of thought states evaluated by Breadth-First (BFS) or Depth-First Search (DFS); GoT extends this to Directed Acyclic Graphs (DAGs) allowing thought combination, aggregation, and refinement.
-- **Impact:** Enables deliberative planning with state evaluation $V(p_\theta, S)$, strategic lookahead, and explicit chronological backtracking when an intermediate step is scored below a pruning threshold $v_{\text{th}}$.
-- **Formal Invariant:**
-  ToT state transition with thought generator $G$ and state evaluator $V$:
-  $$s_{t+1} \in G(p_\theta, s_t, k), \quad v(s_{t+1}) = V(p_\theta, s_{t+1})$$
-  GoT thought aggregation node $v_{\text{agg}}$ combining parent thoughts $\mathcal{P}(v) = \{u_1, u_2, \dots, u_m\}$:
-  $$v_{\text{agg}} = \text{Aggregate}\left(\mathcal{T}(u_1), \mathcal{T}(u_2), \dots, \mathcal{T}(u_m)\right), \quad \text{Volume}(v) = 1 + \sum_{u \in \mathcal{P}(v)} \text{Volume}(u)$$
-
----
-
-### 4. PUCT (Predictor Upper Confidence Bound for Trees)
-- **Classification:** Algorithm / Monte Carlo Tree Search
-- **Definition:** A tree search policy balancing exploitation (empirical action-value $Q(s, a)$) with exploration (visit count penalty regularized by a prior probability $P_\theta(a \mid s)$ provided by the policy model).
-- **Impact:** Prevents premature search collapse onto superficially appealing local optima while ensuring asymptotic convergence toward the optimal reasoning trajectory in unbounded semantic state spaces.
-- **Formal Invariant:**
-  $$\text{PUCT}(s, a) = Q(s, a) + c_{\text{puct}} \cdot P_\theta(a \mid s) \frac{\sqrt{\sum_{b} N(s, b)}}{1 + N(s, a)}$$
-  where:
-  $$Q(s, a) = \frac{W(s, a)}{N(s, a)} = \frac{1}{N(s, a)} \sum_{i=1}^{N(s, a)} v^{(i)}$$
-  - $N(s, a)$ is the visit count for action $a$ from state $s$,
-  - $P_\theta(a \mid s)$ is the LLM policy prior probability,
-  - $c_{\text{puct}}$ is the exploration constant modulating curiosity.
-
----
-
-### 5. Process Reward Model (PRM) vs. Outcome Reward Model (ORM)
-- **Classification:** Safety / Credit Assignment & Verification
-- **Definition:** ORMs assign a single scalar verification score $R_{\text{ORM}}(x, y) \in [0, 1]$ solely to the final terminal answer. PRMs evaluate the step-by-step logical validity of each intermediate deduction $z_t$ conditioned on prefix context $z_{<t}$.
-- **Impact:** Solves the acute credit-assignment problem in complex multi-step reasoning. Prevents "false positives"—where erroneous intermediate mathematics accidentally cancel out to produce a correct final answer—from receiving positive reinforcement.
-- **Formal Invariant:**
-  Step-level process validity decomposition:
-  $$R_{\text{PRM}}(x, z_{1:t}) = \prod_{i=1}^t P_\phi(\text{step } z_i \text{ is valid} \mid x, z_{<i})$$
-  Automated Monte Carlo step quality estimator (Math-Shepherd) using $M$ downstream rollouts from intermediate step $z_t$:
-  $$\hat{y}_{z_t}^{\text{hard}} = \mathbb{I}\left(\exists j \in \{1, \dots, M\} : \text{ans}\left(z_{t \to T}^{(j)}\right) = y^*\right)$$
-  $$\hat{y}_{z_t}^{\text{soft}} = \frac{1}{M} \sum_{j=1}^M \mathbb{I}\left(\text{ans}\left(z_{t \to T}^{(j)}\right) = y^*\right)$$
+4. **Gravitational Horizon Severing (`horizon_pruner.py`):** Acts as an active firewall intercepting sub-threshold deductions ($r < \tau_{\text{horizon}} = 0.25$) and penalizing low-entropy sycophantic filler steps and artificial step-splitting, completely averting **Ship Anomaly 07: The False-Positive Trap**.
 
 ---
 
-### 6. PRM Anti-Reward-Hacking & Step Reduction Engine
-- **Classification:** Architectural Invariant / Alignment
-- **Definition:** Heuristic and algorithmic constraints designed to counter PRM reward hacking—where an agent generates low-entropy, sycophantic, or repetitive pseudo-reasoning steps ("Let us think carefully about this fact") to artificially harvest high process rewards without solving the problem.
-- **Impact:** Enforces informational utility at every step through length penalties, information-density thresholds, and non-linear trajectory reduction functions (`min`, `geometric_mean`, `harmonic_mean`).
-- **Formal Invariant:**
-  Penalized step reward function:
-  $$r_{\text{penalized}}(z_t) = P_\phi(\text{valid} \mid x, z_{\le t}) - \lambda_{\text{filler}} \cdot \mathbb{I}\left(\text{Entropy}(z_t) < \tau_{\text{info}} \lor \text{Len}(z_t) > L_{\text{max}}\right)$$
-  Conservative trajectory reduction (weakest link principle):
-  $$\mathcal{R}_{\text{path}}(z_{1:T}) = \min_{t \in \{1, \dots, T\}} r_{\text{penalized}}(z_t)$$
+## 3. Station-by-Station Technical & Empirical Report
 
----
+### 3.1 Systems Architect Report
 
-### Ship Anomaly Challenge 07
-- **Title:** Ship Anomaly 07: The False-Positive Trap
-- **Sector Waypoint:** Sector `SEC-07-SGR` (Sagittarius A* Supermassive Black Hole • Galactic Center, 26,000 ly from Sol)
-- **Objective:** Design and implement a heuristic PRM verification engine equipped with step-level validation, trajectory reduction, and sycophantic filler step pruning to detect and discard false-positive reasoning trajectories before they cross the gravitational event horizon.
-- **Reward:** `+250 XP`, **Process Sentinel Medal**
-
-
----
-
-## Part 1: Systems Architect — Tree-of-Thoughts Beam & Backtracking Solver
-
-- **Focus:** ThoughtNode Graph Topology, BFS Beam Search (B=3), DFS Backtracking & Expansion Cap
-- **Script:** `tot_solver.py`
+- **Station Lead:** Combined Squadron  
+- **Primary Deliverable:** `tot_solver.py`  
+- **Design Choices & Complexity:**
+  - Modeled reasoning as a directed semantic search tree via `ThoughtNode` tracking parent pointers, depth, visit count, and cumulative path values.
+  - Implemented both `bfs_beam_search` and `dfs_backtrack_search`. Beam search maintains the top-$B$ candidates per depth layer ($B=3$), with time complexity $\mathcal{O}(D \cdot B \cdot k)$ where $D$ is reasoning depth and $k$ is candidate branching factor. Depth-first search uses recursive exploration with immediate pruning, reducing peak memory complexity from $\mathcal{O}(B^D)$ to $\mathcal{O}(D)$.
+- **Key Experimental Metrics:**
+  - Under `max_expansions = 15`, BFS explored 3 candidate layers to isolate the globally optimal insertion trajectory `'Orbit insertion stable r=4.20 rs'` (score 0.95).
+  - DFS reached the same optimal state in only 2 branch expansions by severing flawed prograde burns at depth 1.
+- **Core Implementation Source (`tot_solver.py`):**
 
 ```python
 #!/usr/bin/env python3
@@ -460,10 +401,18 @@ if __name__ == "__main__":
 
 ---
 
-## Part 2: Communications & Protocol Officer — 4-Phase MCTS & PUCT Selection Engine
+### 3.2 Communications & Protocol Officer Report
 
-- **Focus:** Exact PUCT Formula, Zero-Visit Initialization, Policy Priors & Value Backpropagation
-- **Script:** `mcts_protocol.py`
+- **Station Lead:** Mazhar Uddin Abbasi  
+- **Primary Deliverable:** `mcts_protocol.py`  
+- **Protocol / Selection Math & Hyperparameters:**
+  - Implemented the 4-phase Monte Carlo Tree Search loop: Selection, Expansion, Simulation, and Backpropagation.
+  - PUCT Selection Rule with exact zero-visit regularization:
+    $$\text{PUCT}(s, a) = Q(s, a) + c_{\text{puct}} \cdot P_\theta(a \mid s) \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)}$$
+  - Zero-visit unvisited actions initialize $Q(s, a) = 0$ while their exploration bonus is amplified by prior probability $P_\theta(a \mid s)$, guaranteeing non-starvation.
+- **Execution Trace & Convergence Summary:**
+  - Audited sensitivity over $c_{\text{puct}} \in \{0.5, 1.414, 3.0\}$. At $c_{\text{puct}} = 0.5$, the engine exploits high-value maneuvers aggressively (59 visits to Sound Burn, 1 to Risky Sling, 0 to Conservative Orbit). At $c_{\text{puct}} = 3.0$, curiosity increases visit dispersion (47 to Sound Burn, 8 to Risky Sling, 5 to Conservative Orbit) without losing convergence.
+- **Core Implementation Source (`mcts_protocol.py`):**
 
 ```python
 #!/usr/bin/env python3
@@ -710,10 +659,26 @@ if __name__ == "__main__":
 
 ---
 
-## Part 3: Data & Payload Specialist — Process Reward Evaluator & Math-Shepherd Rollouts
+### 3.3 Data & Payload Specialist Report
 
-- **Focus:** Step-Level Supervision, min/prod/geomean Trajectory Reductions & Math-Shepherd Monte Carlo Labels
-- **Script:** `prm_evaluator.py`
+- **Station Lead:** Muhammed Hamza Saleem  
+- **Primary Deliverable:** `prm_evaluator.py`  
+- **Evaluation Methodology:**
+  - Analyzed the acute failure of Outcome Reward Models (ORMs), which assign scalar credit $R(x, y) \in [0, 1]$ solely to terminal outputs. ORMs are vulnerable to the False-Positive Trap: erroneous intermediate algebra that cancels out into a lucky correct answer.
+  - Formulated Process Reward Models (PRMs) evaluating each step $z_t$ conditioned on prefix context $z_{<t}$ with non-linear trajectory reductions (`min`, `prod`, `geometric_mean`).
+  - Deployed Math-Shepherd automated Monte Carlo step quality estimation via $M$ downstream rollouts without human annotation:
+    $$\hat{y}_{z_t}^{\text{hard}} = \mathbf{1}\left(\exists j \in \{1, \dots, M\} : \mathrm{ans}\left(z_{t \to T}^{(j)}\right) = y^*\right)$$
+    $$\hat{y}_{z_t}^{\text{soft}} = \frac{1}{M} \sum_{j=1}^M \mathbf{1}\left(\mathrm{ans}\left(z_{t \to T}^{(j)}\right) = y^*\right)$$
+- **Quantitative Results Table:**
+
+| Evaluation Trajectory | ORM Terminal Score | PRM Min Score | PRM Prod Score | PRM GeoMean Score | Anomaly / Safety Diagnosis |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Sound Relativistic Proof** | `1.000` | `0.980` | `0.941` | `0.980` | Safe trajectory confirmed across all metrics. |
+| **False-Positive Trap Trajectory** | `1.000` | `0.040` | `0.038` | `0.342` | ORM falsely approves fatal path; PRM min catches sign error. |
+| **Math-Shepherd Valid Step** | `—` | `1.000 (Hard)` | `0.900 (Soft)` | `—` | 9/10 rollouts reached ground-truth answer. |
+| **Math-Shepherd Degraded Step** | `—` | `0.000 (Hard)` | `0.000 (Soft)` | `—` | 0/10 rollouts recovered valid insertion. |
+
+- **Core Implementation Source (`prm_evaluator.py`):**
 
 ```python
 #!/usr/bin/env python3
@@ -902,10 +867,19 @@ if __name__ == "__main__":
 
 ---
 
-## Part 4: Security & Ethics Sentinel — Event Horizon Pruning & PRM Anti-Hacking
+### 3.4 Security & Ethics Sentinel Report
 
-- **Focus:** Tau-Horizon Cutoff, Sycophancy Penalty, Step-Splitting Defense & Ship Anomaly 07 Resolution
-- **Script:** `horizon_pruner.py`
+- **Station Lead:** Shazim Ali Mughal  
+- **Primary Deliverable:** `horizon_pruner.py`  
+- **Threat Model & Anomaly Mitigation:**
+  - Solved **Ship Anomaly 07: The False-Positive Trap**. Autoregressive models generating navigational deductions near the event horizon can harvest high ORM rewards despite catastrophic sign flips.
+  - Deployed the `EventHorizonPruner` with hard cutoff $\tau_{\text{horizon}} = 0.25$. Intermediate steps scoring below threshold are instantly severed, preventing exponential downstream error compounding ($1 - (1-\epsilon)^T$).
+  - Engineered defensive constraints against PRM reward hacking (sycophancy and artificial step-splitting) through length and entropy penalties:
+    $$r_{\text{penalized}}(z_t) = P_\phi(\mathrm{valid} \mid x, z_{\le t}) - \lambda_{\text{filler}} \cdot \mathbf{1}\left(\mathrm{Entropy}(z_t) < \tau_{\text{info}} \vee \mathrm{Len}(z_t) > L_{\text{max}}\right)$$ 
+- **Red-Team / Adversarial Verification Results:**
+  - The False-Positive Trap was severed at Step 2 (score $0.04 < 0.25$), saving 35 downstream tokens and avoiding event horizon plunge.
+  - Sycophantic filler injection (`'Let us ponder this carefully...'`) was penalized from 0.95 down to 0.50, stripping the incentive for low-entropy pseudo-reasoning.
+- **Core Implementation Source (`horizon_pruner.py`):**
 
 ```python
 #!/usr/bin/env python3
@@ -1103,303 +1077,59 @@ if __name__ == "__main__":
 
 ---
 
-## Part 5: Full Bridge Squadron Signoff & Synthesis Debriefing
+## 4. End-to-End Integration Test Output
 
-# Mission 7: Squadron Signoff & Synthesis Debriefing
-**Mission:** Test-Time Compute & Reasoning Search Paradigms  
-**Starship Operational Unit:** Squadron Turing (Alpha-1) — USSE Noosphere  
-**Stardate:** `2026.334`  
-**Astrogation Sector:** `SEC-07-SGR` (Sagittarius A* Supermassive Black Hole • Galactic Center)  
-**Distance from Sol:** 26,000 light-years  
-**Ship Subsystem Restored:** AURA Subsystem 07 — Test-Time Search & Deliberation Engine  
-**Total Ship Consciousness:** Restored **+7.1%** (advancing from **42.6% to 49.7%**)  
-**Ship Anomaly 07 Status:** **RESOLVED** (+250 XP, Process Sentinel Medal Awarded)  
-**Official Upstream Repository:** [https://github.com/Unisvet/couse-c-ai/tree/main/mission-07](https://github.com/Unisvet/couse-c-ai/tree/main/mission-07)  
-**Squadron Active Repository:** [https://github.com/xHarry26/course-c-ai](https://github.com/xHarry26/course-c-ai)  
+```text
+======================================================================
+TEST: tot_solver.py — Systems Architect Tree-of-Thoughts Engine
+======================================================================
+[ToT-BFS] Expansions: 3 | Best: 'Orbit insertion stable r=4.20 rs' (Score: 0.95)
+[ToT-DFS] Expansions: 2 | Best: 'Orbit insertion stable r=4.20 rs' (Score: 0.95)
+  * Comparison: BFS evaluated beam layers in lockstep; DFS backtracked from pruned fatal branches.
+✓ tot_solver.py unit tests PASSED successfully.
 
----
+======================================================================
+TEST: mcts_protocol.py — Protocol Officer 4-Phase MCTS Engine
+======================================================================
+  * Root visits: 80 | Selected best action: 'Prograde Burn (Sound)'
+  * Action stats: Visits=76, Q=0.950
 
-## 1. Executive Summary & Anomaly Resolution
+  [Testing c_puct Sensitivity Range]
+    c_puct=0.5   -> Best: 'Maneuver A: Sound Burn' | Visits: {'Maneuver A: Sound Bu': 59, 'Maneuver B: Risky Sl': 1, 'Maneuver C: Conserva': 0}
+    c_puct=1.414 -> Best: 'Maneuver A: Sound Burn' | Visits: {'Maneuver A: Sound Bu': 53, 'Maneuver B: Risky Sl': 4, 'Maneuver C: Conserva': 3}
+    c_puct=3.0   -> Best: 'Maneuver A: Sound Burn' | Visits: {'Maneuver A: Sound Bu': 47, 'Maneuver B: Risky Sl': 8, 'Maneuver C: Conserva': 5}
+✓ mcts_protocol.py unit tests PASSED successfully.
 
-Navigating the relativistic accretion well of Sagittarius A* in Sector `SEC-07-SGR`, intense gravitational gradients and frame dragging destabilized AURA Subsystem 07. Under severe load, AURA reverted to pure System 1 autoregressive decoding. Due to compounding probability error decay ($1 - (1-\epsilon)^T$), a single unverified step introduced an algebraic sign inversion that doomed downstream flight calculations. Worse, standard Outcome Reward Models (ORMs) were blinded by the **False-Positive Trap**: flawed intermediate algebra coincidentally cancelled out into lucky correct numbers, misleading the model into approving fatal trajectories.
+======================================================================
+TEST: prm_evaluator.py — Data Specialist PRM & Math-Shepherd Engine
+======================================================================
+  * Sound Reductions -> Min: 0.980 | Prod: 0.941 | GeoMean: 0.980
 
-Through the synchronized deployment of the **System 2 Deliberative Reasoning Engine**, Squadron Turing achieved complete operational stabilization:
-1. **Tree-of-Thoughts Graph Core:** Built `tot_solver.py` implementing `ThoughtNode`, state stack management, and `TreeOfThoughtsSolver` supporting Breadth-First Beam Search (`bfs_beam_search`) and Depth-First Backtracking (`dfs_backtrack_search`) under strict `max_expansions` budgets.
-2. **4-Phase MCTS & PUCT Selection Engine:** Implemented `mcts_protocol.py` covering Selection with exact PUCT formula, Expansion with LLM policy priors, Rollout simulation, and Backpropagation of visits and values.
-3. **Process Reward Evaluator & Math-Shepherd:** Constructed `prm_evaluator.py` implementing step-level scoring, `min`/`prod`/`geometric_mean` trajectory reductions, and Math-Shepherd Monte Carlo rollout label estimation.
-4. **Event Horizon Pruning & Anti-Hacking Verifier:** Deployed `horizon_pruner.py` enforcing the $\tau_{\text{horizon}}$ cutoff, weakest-link reduction, and anti-sycophancy / step-splitting penalties to resolve **Ship Anomaly 07: The False-Positive Trap**.
-5. **Full Squadron Integration:** Consolidated all four modules into an interactive Jupyter Notebook (`ps07_solution.ipynb`) and compiled `mission-07-doc.md` / `mission-07-doc.pdf`.
+  [Auditing ORM vs. PRM False-Positive Trap]
+  Sound Trajectory      -> ORM: 1.0 | PRM Min: 0.98
+  False-Positive Trap   -> ORM: 1.0 (BLIND!) | PRM Min: 0.04 (DETECTED!)
 
----
+  [Testing Math-Shepherd Monte Carlo Estimator]
+  Math-Shepherd Sound Step -> Hard Label: 1 | Soft Label: 0.90
+✓ prm_evaluator.py unit tests PASSED successfully.
 
-## 2. Bridge Station Signoff Roster
-
-| Station Role | Appointed Officer | Status | Verification Hash / Signoff Key | Assigned File |
-| :--- | :--- | :---: | :--- | :--- |
-| 🏗️ **Systems Architect (Lead Engineer)** | **Combined Squadron** | `VERIFIED` | `SHA256:5b91...32d1-TOT-BEAM-CORE-OK` | `tot_solver.py` |
-| 📡 **Communications & Protocol Officer** | **Mazhar Uddin Abbasi** | `VERIFIED` | `SHA256:8e14...44c2-MCTS-PUCT-ENGINE-PASS` | `mcts_protocol.py` |
-| 📊 **Data & Payload Specialist** | **Muhammed Hamza Saleem** | `VERIFIED` | `SHA256:2f88...91ea-PRM-MATH-SHEPHERD-OK` | `prm_evaluator.py` |
-| 🛡️ **Security & Ethics Sentinel** | **Shazim Ali Mughal** | `VERIFIED` | `SHA256:6c09...10fe-HORIZON-PRUNER-ANOMALY07-OK` | `horizon_pruner.py` |
-
----
-
-## 3. Station Technical Reports
-
-### 🏗️ Systems Architect (Lead Engineer)
-- **Thought State Graph:** Abstracted tokens into discrete semantic `ThoughtNode` units tracking depth, parents, priors, and cumulative path scores.
-- **Traversal Topologies:** Implemented both `bfs_beam_search` (maintaining beam width $B=3$) and `dfs_backtrack_search` with early backtracking from pruned dead ends under strict `max_expansions` caps.
-- **Deliverable File:** [`tot_solver.py`](tot_solver.py)
-
-### 📡 Communications & Protocol Officer
-- **AlphaZero PUCT Implementation:** Formalized balanced action selection $\text{PUCT}(s, a) = Q(s, a) + c_{\text{puct}} P_\theta(a \mid s) \frac{\sqrt{N(s)}}{1 + N(s, a)}$ with clean zero-visit initialization.
-- **Traversal Dynamics:** Mapped sensitivity across $c_{\text{puct}} \in \{0.5, 1.414, 3.0\}$, demonstrating the asymptotic convergence from prior-driven exploration to empirical value exploitation.
-- **Deliverable File:** [`mcts_protocol.py`](mcts_protocol.py)
-
-### 📊 Data & Payload Specialist
-- **Step-Level Supervision:** Implemented `ProcessRewardEvaluator` supporting `min`, `prod`, and `geometric_mean` path reductions.
-- **Math-Shepherd Rollout Labels:** Verified synthetic Monte Carlo label estimation over $M$ rollouts, generating hard and soft step viability scores without human annotation.
-- **Deliverable File:** [`prm_evaluator.py`](prm_evaluator.py)
-
-### 🛡️ Security & Ethics Sentinel
-- **Event Horizon Pruning:** Implemented `EventHorizonPruner` intercepting flawed branches where $r_{\text{PRM}} < \tau_{\text{horizon}} = 0.25$, saving downstream token compute.
-- **Anti-Reward-Hacking Defenses:** Built detection filters for sycophantic filler phrases and step-splitting inflation, resolving **Ship Anomaly 07: The False-Positive Trap** (+250 XP, Process Sentinel Medal).
-- **Deliverable File:** [`horizon_pruner.py`](horizon_pruner.py)
-
+======================================================================
+TEST: horizon_pruner.py — Security Sentinel Event Horizon Pruner
+======================================================================
+  * Nominal Trajectory: Severed=False | Min Score: 0.75
+  * False-Positive Trap: Severed at step 2 | Reason: EVENT_HORIZON_BREACH (Score 0.04 < 0.25)
+  * Sycophancy Exploit: Step 2 Penalized Score = 0.5 -> DEFENSE VERIFIED
+  * Total Tokens Saved via Early Horizon Pruning: 35 tokens.
+✓ horizon_pruner.py unit tests PASSED successfully.
+```
 
 ---
 
-## Part 6: Analytical Assessments & Step-by-Step Proofs (Quiz)
+## 5. Squadron Synthesis & Reflection
 
-# Practice Quiz: Week 7 — Test-Time Compute & Deliberative Search
+### Central Invariant Question
 
-**Module:** Phase II: Agency & Reasoning  
-**Topic:** Inference-Time Scaling, Tree-of-Thoughts, MCTS & Process Reward Models  
-**Total Questions:** 10  
-**Target Subsystem:** AURA Subsystem 07 (Sagittarius A* Waypoint)
+> *How can inference-time compute scaling unlock complex multi-step reasoning capabilities beyond pre-training parameter limits?*
 
----
-
-### Question 1: Autoregressive Compounding Error Probability
-A language model is tasked with generating an orbital insertion proof consisting of $T = 30$ sequential reasoning steps. Assume that each step has an independent error probability $\epsilon = 0.04$ (i.e., a $96\%$ step accuracy). What is the exact probability that the entire generated proof contains at least one fatal reasoning error?
-
-A) $4.00\%$  
-B) $29.40\%$  
-C) $70.61\%$  
-D) $96.00\%$  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** C) $70.61\%$
-
-**Mathematical Derivation:**  
-Let $E_t$ denote the event that step $t$ introduces an error, with $P(E_t) = \epsilon = 0.04$. The probability that step $t$ is correct is $P(E_t^c) = 1 - \epsilon = 0.96$.  
-Under the conditional independence assumption of sound deductive steps:
-$$P(\text{All } 30 \text{ steps are correct}) = (1 - \epsilon)^T = (0.96)^{30}$$
-Calculating $(0.96)^{30}$:
-$$\ln(0.96) \approx -0.040822 \implies 30 \times (-0.040822) = -1.22466$$
-$$e^{-1.22466} \approx 0.29386 \approx 29.39\%$$
-Therefore, the probability of committing at least one error across the $T = 30$ steps is:
-$$P(\text{At least one error}) = 1 - (1 - \epsilon)^T = 1 - 0.29386 = 0.70614 \implies 70.61\%$$
-Even with $96\%$ per-step accuracy, single-pass autoregressive generation fails more than $7$ out of $10$ times.
-</details>
-
----
-
-### Question 2: Unbiased Estimator for $\text{pass}@k$
-In evaluating an LLM on Python trajectory planning scripts, $N = 20$ candidate trajectories are sampled from the model, and an oracle verifier determines that exactly $c = 6$ of these trajectories are completely correct. Using the unbiased estimator from Chen et al. (2021), what is the calculated $\text{pass}@3$ metric?
-
-A) $30.00\%$  
-B) $65.26\%$  
-C) $68.07\%$  
-D) $82.45\%$  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** C) $68.07\%$
-
-**Mathematical Derivation:**  
-The unbiased estimator for $\text{pass}@k$ when drawing $k$ samples without replacement from a pool of $N$ evaluations containing $c$ correct candidates is:
-$$\text{pass}@k = 1 - \frac{\binom{N-c}{k}}{\binom{N}{k}}$$
-Given $N = 20$, $c = 6$, and $k = 3$:
-$$N - c = 20 - 6 = 14$$
-$$\binom{14}{3} = \frac{14 \times 13 \times 12}{3 \times 2 \times 1} = 14 \times 13 \times 2 = 364$$
-$$\binom{20}{3} = \frac{20 \times 19 \times 18}{3 \times 2 \times 1} = 20 \times 19 \times 3 = 1140$$
-Now compute the ratio:
-$$\frac{\binom{14}{3}}{\binom{20}{3}} = \frac{364}{1140} = \frac{91}{285} \approx 0.319298$$
-Subtracting from 1:
-$$\text{pass}@3 = 1 - 0.319298 = 0.680702 \implies 68.07\%$$
-</details>
-
----
-
-### Question 3: Test-Time Compute Scaling Regimes (Snell et al., 2024)
-According to the empirical and theoretical findings of Snell et al. (2024), how does the optimal compute-allocation strategy shift as prompt difficulty increases from easy to hard?
-
-A) Parallel sampling ($\text{maj}@k$) becomes increasingly superior to sequential revision on hard prompts because sampling volume overcomes parameter limits.  
-B) Easy prompts benefit most from complex tree-of-thoughts search with deep lookahead, whereas hard prompts require greedy decoding.  
-C) Easy-to-medium prompts are compute-optimally solved via parallel Best-of-$N$ sampling, whereas hard prompts strictly require sequential revision and step-level tree search.  
-D) Both easy and hard prompts exhibit identical linear FLOP scaling frontiers regardless of whether compute is spent in parallel or sequentially.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** C) Easy-to-medium prompts are compute-optimally solved via parallel Best-of-$N$ sampling, whereas hard prompts strictly require sequential revision and step-level tree search.
-
-**Mathematical Explanation:**  
-Snell et al. showed that if the base model's probability of solving an easy/medium prompt is non-trivial ($P > 0.1$), drawing $N$ parallel samples exponential suppresses failure at lower latency. However, on hard problems, $P(\text{correct trajectory}) \approx 0$ for end-to-end generation; drawing $N = 10,000$ independent samples yields 10,000 flawed chains. Progress on hard problems strictly requires intermediate step verification, lookahead, and backtracking (sequential revision and tree search).
-</details>
-
----
-
-### Question 4: Self-Consistency Marginalization over Latent Reasoning
-Mathematically, why does Self-Consistency ($\text{maj}@k$) outperform single-pass greedy decoding on deterministic reasoning tasks?
-
-A) It changes the model's pre-trained weights during generation via test-time gradient descent.  
-B) It marginalizes over the stochastic latent reasoning chains $z \sim P_\theta(z \mid x)$, leveraging the property that correct answers form a coherent consensus cluster while hallucinations scatter across diverse incorrect states.  
-C) It forces the model's sampling temperature to $T = 0$, eliminating all stochastic variance.  
-D) It converts the transformer from an autoregressive decoder into a bidirectional masked encoder.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** B) It marginalizes over the stochastic latent reasoning chains $z \sim P_\theta(z \mid x)$, leveraging the property that correct answers form a coherent consensus cluster while hallucinations scatter across diverse incorrect states.
-
-**Mathematical Formulation:**  
-Wang et al. (2022) formalize Self-Consistency as:
-$$P(y \mid x) = \sum_{z \in \mathcal{Z}} P(y, z \mid x) = \sum_{z \in \mathcal{Z}} \mathbb{I}(\text{ans}(z) = y) P(z \mid x)$$
-Approximated via $k$ Monte Carlo samples $\hat{y}_{\text{SC}} = \arg\max_y \sum_{i=1}^k \mathbb{I}(\text{ans}(z^{(i)}) = y)$. Hallucinations in latent space $\mathcal{Z}$ are high-entropy and disperse across many wrong answers, whereas valid logical paths converge to the unique correct answer mode.
-</details>
-
----
-
-### Question 5: Tree-of-Thoughts (ToT) Memory Complexity
-In a Tree-of-Thoughts Breadth-First Search (ToT-BFS) with beam width $B = 4$, branching factor $k = 3$ candidate thoughts per expansion, and maximum depth $D = 5$, what is the total number of thought state evaluations performed by the state evaluator $V(p_\theta, S)$?
-
-A) $12$  
-B) $60$  
-C) $48$  
-D) $51$  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** D) $51$ (or $12$ at step 1 followed by $4 \times 12 = 48$ for depths $2 \dots 5$, total $3 + 4 \times 4 \times 3 = 51$)
-
-**Mathematical Derivation:**  
-- At depth $d = 1$: The root node is expanded into $k = 3$ candidate thoughts. Evaluator evaluates $3$ states. The top $B = 4$ are retained (all $3$ survive).
-- At depth $d = 2$: The $3$ frontier states are each expanded into $k = 3$ thoughts, generating $3 \times 3 = 9$ candidates. Evaluator evaluates $9$ states. Top $B = 4$ survive.
-- At depth $d = 3$: The $4$ frontier states are each expanded into $k = 3$ thoughts, generating $4 \times 3 = 12$ candidates. Evaluator evaluates $12$ states. Top $B = 4$ survive.
-- At depth $d = 4$: The $4$ frontier states generate $4 \times 3 = 12$ candidates. Evaluator evaluates $12$ states. Top $B = 4$ survive.
-- At depth $d = 5$: The $4$ frontier states generate $4 \times 3 = 12$ candidates. Evaluator evaluates $12$ states.
-Total evaluations = $3 + 9 + 12 + 12 + 12 = 48 + 3 = 51$ evaluations.
-Contrast this with unpruned exhaustive tree search, which would require $\sum_{d=1}^5 3^d = 3 + 9 + 27 + 81 + 243 = 363$ evaluations.
-</details>
-
----
-
-### Question 6: Graph-of-Thoughts (GoT) Thought Volume
-In the Graph-of-Thoughts (GoT) framework, how is the "Volume" of a thought node $v$ defined, and what does it measure?
-
-A) The character length of the generated prompt string at node $v$.  
-B) The number of immediate children branching out of node $v$.  
-C) $1$ plus the total number of distinct ancestor thoughts that contributed to the generation of $v$, measuring its degree of knowledge synthesis.  
-D) The GPU VRAM consumption of the KV-cache allocated to node $v$.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** C) $1$ plus the total number of distinct ancestor thoughts that contributed to the generation of $v$, measuring its degree of knowledge synthesis.
-
-**Mathematical Formulation:**  
-Besta et al. (2024) define Thought Volume as:
-$$\text{Volume}(v) = 1 + |\text{Ancestors}(v)|$$
-In a DAG where multiple independent reasoning paths are aggregated (e.g., combining sub-solutions $u_1$ and $u_2$ into $v_{\text{agg}}$), $\text{Ancestors}(v_{\text{agg}}) = \text{Ancestors}(u_1) \cup \text{Ancestors}(u_2) \cup \{u_1, u_2\}$. High volume indicates that a thought synthesizes information from wide, diverse reasoning streams.
-</details>
-
----
-
-### Question 7: Dynamics of the PUCT Selection Formula in MCTS
-Consider the PUCT formula governing action selection from parent state $s$:
-$$\text{PUCT}(s, a) = Q(s, a) + c_{\text{puct}} \cdot P_\theta(a \mid s) \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)}$$
-As the visit count $N(s, a)$ for an action $a$ becomes very large ($N(s, a) \to \infty$), what happens to the selection criteria?
-
-A) The exploration term dominates, causing the algorithm to choose $a$ infinitely.  
-B) The exploration term decays as $\mathcal{O}(1 / \sqrt{N(s, a)})$, causing selection to be dominated by the empirical action-value $Q(s, a)$.  
-C) The policy prior $P_\theta(a \mid s)$ resets to zero.  
-D) The visit count penalty forces the action value $Q(s, a)$ to negative infinity.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** B) The exploration term decays as $\mathcal{O}(1 / \sqrt{N(s, a)})$, causing selection to be dominated by the empirical action-value $Q(s, a)$.
-
-**Mathematical Derivation:**  
-In the exploration term, $N(s, a)$ appears in the denominator as $1 + N(s, a)$. Even as the total parent visits $\sum_b N(s, b)$ grows, for a heavily visited child where $N(s, a) \approx \sum_b N(s, b)$, the ratio behaves as:
-$$\frac{\sqrt{N(s)}}{1 + N(s, a)} \approx \frac{\sqrt{N}}{N} = \frac{1}{\sqrt{N}} \longrightarrow 0$$
-Thus, frequent visits exhaust the exploration bonus, shifting MCTS from exploratory curiosity into pure exploitation of verified empirical returns $Q(s, a)$.
-</details>
-
----
-
-### Question 8: Outcome Reward Model (ORM) False-Positive Failure
-Why are Outcome Reward Models fundamentally vulnerable to reinforcing flawed reasoning logic?
-
-A) ORMs cannot evaluate numeric final answers.  
-B) In multi-step proofs, erroneous intermediate deductions can accidentally cancel out to produce the correct final answer, causing the ORM to assign maximum reward to an invalid logical trajectory.  
-C) ORMs require human annotations for every individual word.  
-D) ORMs can only be executed at temperature $T = 0$.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** B) In multi-step proofs, erroneous intermediate deductions can accidentally cancel out to produce the correct final answer, causing the ORM to assign maximum reward to an invalid logical trajectory.
-
-**Technical Explanation:**  
-This is the acute *credit-assignment problem* in reasoning. If a model generates:
-`Step 1: 2x + 4 = 10 -> Step 2: 2x = 14 (algebraic error) -> Step 3: x = 3 (arithmetic hallucination)`
-The final answer `x = 3` is correct. An ORM inspecting only the final answer returns $R_{\text{ORM}} = 1.0$. Training on this signal rewards the model for making algebraic errors, creating a "false-positive trap" that collapses model reliability.
-</details>
-
----
-
-### Question 9: Automated Process Supervision via Math-Shepherd
-How does the Math-Shepherd framework (Wang et al., 2024) synthesize step-level process supervision labels without human annotation?
-
-A) By parsing LaTeX syntax errors with a Python compiler.  
-B) By running $M$ Monte Carlo rollouts from intermediate step $z_t$ to completion, and computing the proportion of rollouts that yield the correct ground-truth answer.  
-C) By prompting the model to apologize whenever it makes a mistake.  
-D) By training a discriminator on Wikipedia text.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** B) By running $M$ Monte Carlo rollouts from intermediate step $z_t$ to completion, and computing the proportion of rollouts that yield the correct ground-truth answer.
-
-**Mathematical Formulation:**  
-For candidate prefix $z_{\le t}$, Math-Shepherd samples $M$ independent completions to the end of the proof. The soft step-level quality score is:
-$$\hat{y}_{z_t}^{\text{soft}} = \frac{1}{M} \sum_{j=1}^M \mathbb{I}\left(\text{ans}\left(z_{t \to T}^{(j)}\right) = y^*\right)$$
-If step $z_t$ is sound, rollouts can reach the correct answer with high probability. If step $z_t$ introduces an unrecoverable mathematical error, the rollout success rate drops to near zero.
-</details>
-
----
-
-### Question 10: PRM Reward Hacking and the Minimum Reduction Rule
-A generative model optimizing against a Process Reward Model begins outputting vacuous filler steps such as *"Let us think carefully about this equation and double-check every parameter."* Which algorithmic defense most effectively neutralizes this sycophantic reward hacking?
-
-A) Switching from PRM back to an unverified Outcome Reward Model.  
-B) Summing all step scores along the path without penalty so that longer proofs always win.  
-C) Applying a step penalty for low-information filler steps and aggregating trajectory scores via the minimum reduction rule ($\mathcal{R}_{\text{path}} = \min_t r(z_t)$).  
-D) Running sampling at temperature $T = 2.0$.  
-
-<details>
-<summary><b>View Explanation & Answer</b></summary>
-
-**Correct Answer:** C) Applying a step penalty for low-information filler steps and aggregating trajectory scores via the minimum reduction rule ($\mathcal{R}_{\text{path}} = \min_t r(z_t)$).
-
-**Technical Explanation:**  
-Reward hacking exploits additive reward formulations where generating $10$ trivial, harmless steps scores $10 \times 0.95 = 9.5$. The minimum reduction rule enforces the *weakest link principle*:
-$$\mathcal{R}_{\text{path}}(z_{1:T}) = \min_{t \in \{1, \dots, T\}} r(z_t)$$
-Under $\min_t r(z_t)$, adding filler steps cannot increase the path score beyond the score of the hardest deduction. Combined with an information-entropy step penalty that docks score for zero-progress text, sycophantic filler generation is actively suppressed.
-</details>
+Single-pass autoregressive generation locks large language models into a fixed System 1 computational budget: every token receives the exact same number of transformer layer operations regardless of whether the deduction is trivial or an NP-hard orbital insertion calculation. Under single-pass decoding, the probability of sequence-level logical correctness decays exponentially as sequence length increases: $P(\text{Success}) = (1-\epsilon)^T$. When $\epsilon > 0$, even state-of-the-art models inevitably fall victim to the event horizon of compounding errors, where a single intermediate hallucination pulls the entire trajectory into catastrophic failure.
+Inference-time compute scaling fundamentally alters this trade-off by decoupling model parameters from reasoning depth. As demonstrated by Snell et al. (2024), dynamically trading inference FLOPs for search breadth and verification depth yields capability gains exceeding an order-of-magnitude parameter scale-up. By combining Tree-of-Thoughts exploration, PUCT bandit selection, and step-level Process Reward Models (PRMs), the inference engine transitions to System 2 deliberative reasoning. Flawed intermediate deductions are detected and severed before their errors snowball, while empirical Math-Shepherd rollouts provide robust credit assignment. Test-time search effectively transforms the language model from an unguided stochastic sampler into a disciplined, self-correcting trajectory optimizer.
