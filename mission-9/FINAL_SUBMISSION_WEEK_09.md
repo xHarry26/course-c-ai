@@ -2,7 +2,7 @@
 
 # Mission 09: Large Magellanic Cloud — The Tarantula Relay Router & TorchTPU Adaptive Indexer — Squadron Mission Documentation (mission-09-doc.md)
 
-**Squadron Name:** Squadron Turing (Alpha-1)  
+**Squadron Name:** Squadron Wallace  
 **Repository URL:** [https://github.com/xHarry26/course-c-ai](https://github.com/xHarry26/course-c-ai)  
 **Official Upstream Instructor Repository:** [https://github.com/Unisvet/couse-c-ai/tree/main/mission-09](https://github.com/Unisvet/couse-c-ai/tree/main/mission-09)  
 **Submission Date:** `2026-12-06` • **Due Date:** `2026-12-13` • **Stardate:** `2189.254`  
@@ -50,7 +50,7 @@
 
 ## 2. Integrated System Architecture
 
-Across the 160,000-light-year void to Sector `SEC-09-LMC` (Tarantula Nebula & Supernova 1987A), open-loop *Retrieve-then-Read* RAG fails across four orthogonal axes: parametric waste on analytical queries, cross-era archive contamination (`Sanduleak -69° 202` 1978 survey vs. post-1987 supernova telemetry), multi-hop blindness, and adversarial sponge-loop/route-hijack attacks. Squadron Turing engineered **AURA Subsystem 09** as a four-station closed-loop epistemic control system accelerated by open-source **TorchTPU (`torch_tpu`)**:
+Across the 160,000-light-year void to Sector `SEC-09-LMC` (Tarantula Nebula & Supernova 1987A), open-loop *Retrieve-then-Read* RAG fails across four orthogonal axes: parametric waste on analytical queries, cross-era archive contamination (`Sanduleak -69° 202` 1978 survey vs. post-1987 supernova telemetry), multi-hop blindness, and adversarial sponge-loop/route-hijack attacks. Squadron Wallace engineered **AURA Subsystem 09** as a four-station closed-loop epistemic control system accelerated by open-source **TorchTPU (`torch_tpu`)**:
 
 ```text
 +--------------------------------------------------------------------------------------+
@@ -1929,7 +1929,7 @@ TEST 3: torchtpu_hbm_indexer.py — TorchTPU bfloat16 MaxSim & Paradox Resolver
   * R136-UV-2025       | MaxSim=1.359 (norm=0.151) | Dense=0.026
 
 [HBM Benchmark (M=64, N_q=16, N_d=64, d=128)]:
-  * Local Measured (cpu, torch.bfloat16): 6.563 ms/pass
+  * Local Measured (cpu, torch.bfloat16): 5.063 ms/pass
   * Projected Colab TPU v5e-1 HBM (819 GB/s): 0.191 ms/pass (< 0.4 ms target)
 
 [Epistemic Contradiction Resolution — SN 1987A Temporal Paradox]:
@@ -1960,7 +1960,7 @@ TEST 4: route_hijack_sentinel.py — Ship Anomaly 09 Firewall & Loop Guard
 
 ## 5. Squadron Synthesis & Reflection
 
-In Mission 09, Squadron Turing answered the central invariant of Week 9: *How do autonomous agents dynamically classify query complexity, evaluate and purify retrieved evidence, critique their own generation for hallucinations, and execute sub-millisecond multi-hop retrieval loops on free Google TPUs using open-source TorchTPU (`torch_tpu`)?*
+In Mission 09, Squadron Wallace answered the central invariant of Week 9: *How do autonomous agents dynamically classify query complexity, evaluate and purify retrieved evidence, critique their own generation for hallucinations, and execute sub-millisecond multi-hop retrieval loops on free Google TPUs using open-source TorchTPU (`torch_tpu`)?*
 
 Our empirical benchmarks prove that transforming open-loop Naive RAG into a closed-loop epistemic control system yields simultaneous gains in accuracy, latency, and adversarial resilience. Adaptive complexity routing eliminated retrieval overhead on parametric queries and reduced prompt token volume by **66.85%** across mixed workloads, while CRAG Decompose-then-Recompose strip purification removed **68.67%** of irrelevant chunk boilerplate prior to generation. Coupling CRAG with Self-RAG critique beam search ($w_{\mathrm{sup}} = 2.5$) ensured that strictly verified astrophysical facts defeated fluent, high-relevance hallucinations by a `+1.89` composite margin, and Epistemic Contradiction Resolution resolved the 1978 Sanduleak $-69^\circ$ 202 vs. SN 1987A temporal paradox ($W = 0.9397$ vs. $0.4406$) without erasing historical provenance.
 

@@ -1,6 +1,6 @@
 # Squadron Sign-Off & Synthesis: Mission 09
 
-**Squadron:** Squadron Turing (Alpha-1)  
+**Squadron:** Squadron Wallace  
 **Sector:** `SEC-09-LMC` — Large Magellanic Cloud (Tarantula Nebula / 30 Doradus & SN 1987A, 160,000 ly from Sol)  
 **Vessel:** USSE *Noosphere* (NX-0104)  
 **Due Date:** 2026-12-13  
@@ -21,7 +21,7 @@
 
 ## 2. Technical Synthesis
 
-In Mission 09, Squadron Turing transformed AURA's open-loop retrieval pipeline into a closed-loop, hardware-accelerated epistemic control system capable of navigating the Large Magellanic Cloud without falling prey to stale starlight archives or adversarial control-flow hijacks:
+In Mission 09, Squadron Wallace transformed AURA's open-loop retrieval pipeline into a closed-loop, hardware-accelerated epistemic control system capable of navigating the Large Magellanic Cloud without falling prey to stale starlight archives or adversarial control-flow hijacks:
 
 1. **Adaptive Complexity Routing & Free TPU Portability (`adaptive_rag_tpu_router.py`):** By probing `torch_tpu` (`torch.device("tpu")`) with seamless fallback to `cuda`/`cpu` and classifying incoming queries across Route A (`NO_RETRIEVAL`), Route B (`SINGLE_HOP_RAG`), and Route C (`MULTI_HOP_AGENTIC`), the Systems Architect eliminated unnecessary retrieval I/O on analytical queries while decomposing multi-hop cross-era queries into ordered sub-queries—cutting prompt token volume by over 66% and achieving a ~5.9× projected latency speedup on Colab Free TPU v5e-1 over CPU fallback.
 2. **CRAG Strip Purification & Self-RAG Critique Beams (`crag_selfrag_protocol.py`):** The Communications & Protocol Officer enforced tri-band epistemic gating (`CORRECT` $\ge 0.72$, `AMBIGUOUS` $[0.38, 0.72)$, `INCORRECT` $< 0.38$) paired with Decompose-then-Recompose sentence strip filtering (68.67% prompt token reduction) and LMC Relay keyword rewriting. In parallel segment beam search, elevating groundedness weight ($w_{\text{sup}} = 2.5$) ensured a strictly verifiable neutron-star beam (`+2.3975`) decisively outperformed a high-relevance (`[ISREL]=0.96`) but unsupported black-hole hallucination (`+0.5050`).

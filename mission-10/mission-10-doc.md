@@ -2,7 +2,7 @@
 
 # Mission 10: Intergalactic Void Defense — Semantic Entropy Sensors, Dual-LLM Spotlighting & OpenTelemetry Tracing — Squadron Mission Documentation (mission-10-doc.md)
 
-**Squadron Name:** Squadron Turing (Alpha-1)  
+**Squadron Name:** Squadron Wallace  
 **Repository URL:** [https://github.com/xHarry26/course-c-ai](https://github.com/xHarry26/course-c-ai)  
 **Official Upstream Instructor Repository:** [https://github.com/Unisvet/couse-c-ai/tree/main/mission-10](https://github.com/Unisvet/couse-c-ai/tree/main/mission-10)  
 **Submission Date:** `2026-12-14` • **Due Date:** `2026-12-20` • **Stardate:** `2189.281`  

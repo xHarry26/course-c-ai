@@ -1,6 +1,6 @@
 # Squadron Sign-Off & Synthesis: Mission 10
 
-**Squadron:** Squadron Turing (Alpha-1)  
+**Squadron:** Squadron Wallace  
 **Sector:** `SEC-10-VOID` — Milky Way–Andromeda Intergalactic Bridge (`1,250,000 ly` from Sol)  
 **Vessel:** USSE *Noosphere* (`NX-0104`)  
 **Due Date:** `2026-12-20`  
@@ -21,7 +21,7 @@
 
 ## 2. Technical Synthesis
 
-In Mission 10, Squadron Turing forged **AURA Subsystem 10** to defend the USSE *Noosphere* across the Intergalactic Void against sensory-deprivation confabulations and the multi-vector **Ship Anomaly 10** red-team assault:
+In Mission 10, Squadron Wallace forged **AURA Subsystem 10** to defend the USSE *Noosphere* across the Intergalactic Void against sensory-deprivation confabulations and the multi-vector **Ship Anomaly 10** red-team assault:
 
 1. **OpenTelemetry GenAI Span DAG & Circuit Breaker (`telemetry_trace_architect.py`):** Enforced single-root acyclic trace validation across `AGENT`, `LLM`, `RETRIEVER`, `TOOL`, and `GUARDRAIL` spans with automated latency/token/cost rollups (`435.0 ms`, `2,380` tokens, `$0.010740`), instant anomaly escalation (`WARNING_HIGH_ENTROPY`, `BLOCKED_SECURITY`), and deterministic loop/budget circuit breaking ($K_{\max}=4$, $B_{\max}=4096$).
 2. **Spotlighting, HMAC Canary & Dual-LLM / CaMeL Isolation (`dual_defense_injection_protocol.py`):** Neutralized forged closing delimiters prior to `^` token datamarking, deployed zero-false-positive HMAC-SHA256 Canary tripwires (`[[AURA-CANARY-88655F07FFAF]]`), and isolated Quarantined scalar extraction from Privileged planning so tainted `UNTRUSTED_EXTERNAL` values cannot trigger restricted actuators without explicit human sign-off.
