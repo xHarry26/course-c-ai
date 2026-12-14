@@ -1300,6 +1300,20 @@ Squadron Wallace engineered both **Track B (Google Antigravity `run_workflow` Br
 
 - **Track B (`andromeda_branch_swarm.py`):** Fans out 4 parallel station verifiers using `parallel(STATION_SPECS, lambda s: agent(..., workspace='branch', model='flash_lite', schema=VERDICT_SCHEMA))` inside isolated repository clones and reduces their JSON-Schema-validated finish payloads in Phase 2.
 
+**Live Antigravity `run_workflow` Execution Trace (Duration: 11s, 4 Parallel Branch Verifiers):**
+
+```text
+Workflow: Mission 11 Track B: Branch-isolated parallel verification swarm for Squadron Wallace (SEC-11-M31)
+Duration: 11s
+- [phase] Phase 1: Branch-Isolated Parallel Station Verification (SEC-11-M31)
+- [agent:self] Systems Architect Verifier (09f532ad): passed=True | Speedup S(N)=2.32x, Reducers Verified, Max Steps Breaker Tripped
+- [agent:self] Protocol Officer Verifier  (6c99dee0): passed=True | Compression 98.14% (>70%), SUBROUTINE stack & PEER transfer verified, TTL hop guard blocked at hop 5
+- [agent:self] Data Specialist Verifier   (c04f4bcd): passed=True | OCC conflict caught, P_maj(3,0.70)=0.7840, Log-Odds rescue=True, Echo-Chamber WARNING
+- [agent:self] Security Sentinel Verifier (de052f2c): passed=True | Diamond DAG accepted, GRAY cycle broken, Rogue-Byzantine-X quarantined, unit tests passed
+- [phase] Phase 2: Deterministic Reducer Synthesis
+Output: {'squadron': 'Squadron Wallace', 'sector': 'SEC-11-M31', 'all_stations_passed': True, 'aura_integrity': '78.1%'}
+```
+
 ```python
 """
 =============================================================================
